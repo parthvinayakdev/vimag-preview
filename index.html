@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <script>try{if(sessionStorage.getItem('vm-splash')){document.documentElement.classList.add('no-splash')}else{sessionStorage.setItem('vm-splash','1')}}catch(e){document.documentElement.classList.add('no-splash')}</script>
   <title>ViMag Global Trade | Indian Dehydrated Ingredients, Spices &amp; Agro Exports</title>
   <meta
     name="description"
@@ -20,8 +21,18 @@
   />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/enhancements.css" />
 </head>
 <body>
+  <!-- Intro splash (first visit per session) -->
+  <div class="splash" aria-hidden="true">
+    <div class="splash-mark">
+      <svg class="splash-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"></circle></svg>
+      <img src="assets/logo.svg" alt="" width="76" height="76" />
+    </div>
+    <div class="splash-name"><strong>ViMag</strong><span>Global Trade</span></div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Sticky Glassmorphic Header -->
@@ -100,6 +111,10 @@
       <div class="hero-mesh" aria-hidden="true"></div>
       <div class="hero-geo-grid" aria-hidden="true"></div>
       <div class="hero-geo-arc" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
 
       <div class="container hero-container">
         <div class="hero-content reveal">
@@ -109,7 +124,7 @@
           </div>
 
           <h1 class="hero-title">
-            Farm-Direct Indian Dehydrated Ingredients, Spices &amp; Fresh Produce.
+            Farm-Direct <span class="text-shimmer">Indian Dehydrated Ingredients</span>, Spices &amp; Fresh Produce.
           </h1>
 
           <p class="hero-subtitle">
@@ -200,6 +215,44 @@
       </div>
     </section>
 
+    <!-- Product ticker -->
+    <section class="marquee" aria-label="ViMag product range">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Dehydrated White Onion</span>
+          <span class="marquee-item">Dehydrated Pink Onion</span>
+          <span class="marquee-item">Dehydrated Red Onion</span>
+          <span class="marquee-item">Garlic Powder &amp; Flakes</span>
+          <span class="marquee-item">Red Chilli</span>
+          <span class="marquee-item">Turmeric (Haldi)</span>
+          <span class="marquee-item">Cumin (Jeera)</span>
+          <span class="marquee-item">Coriander (Dhania)</span>
+          <span class="marquee-item">Fennel &amp; Fenugreek</span>
+          <span class="marquee-item">Black Pepper &amp; Ginger</span>
+          <span class="marquee-item">Fresh Onions</span>
+          <span class="marquee-item">Fresh Garlic</span>
+          <span class="marquee-item">Fresh Vegetables</span>
+          <span class="marquee-item">Dehydrated Vegetables</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">Dehydrated White Onion</span>
+          <span class="marquee-item">Dehydrated Pink Onion</span>
+          <span class="marquee-item">Dehydrated Red Onion</span>
+          <span class="marquee-item">Garlic Powder &amp; Flakes</span>
+          <span class="marquee-item">Red Chilli</span>
+          <span class="marquee-item">Turmeric (Haldi)</span>
+          <span class="marquee-item">Cumin (Jeera)</span>
+          <span class="marquee-item">Coriander (Dhania)</span>
+          <span class="marquee-item">Fennel &amp; Fenugreek</span>
+          <span class="marquee-item">Black Pepper &amp; Ginger</span>
+          <span class="marquee-item">Fresh Onions</span>
+          <span class="marquee-item">Fresh Garlic</span>
+          <span class="marquee-item">Fresh Vegetables</span>
+          <span class="marquee-item">Dehydrated Vegetables</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Product Catalog Section -->
     <section class="section section-alt" id="products">
       <div class="container">
@@ -248,6 +301,34 @@
             Please enable JavaScript to filter the ViMag Global Trade catalog and open product specification sheets, or contact us directly at exports@vimagglobaltrade.com.
           </p>
         </noscript>
+      </div>
+    </section>
+
+    <!-- By the numbers -->
+    <section class="stats-band" aria-label="ViMag at a glance">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal" data-delay="0">
+            <span class="stat-value"><span data-count="15">15</span></span>
+            <span class="stat-label">Export-Ready Lines</span>
+            <span class="stat-note">Onion, garlic, spices &amp; produce</span>
+          </div>
+          <div class="stat-card reveal" data-delay="90">
+            <span class="stat-value"><span data-count="5">5</span></span>
+            <span class="stat-label">Product Verticals</span>
+            <span class="stat-note">One sourcing desk</span>
+          </div>
+          <div class="stat-card reveal" data-delay="180">
+            <span class="stat-value"><span data-count="5">5</span></span>
+            <span class="stat-label">Destination Regions</span>
+            <span class="stat-note">GCC, Asia, Europe, Americas, Africa</span>
+          </div>
+          <div class="stat-card reveal" data-delay="270">
+            <span class="stat-value"><span data-count="3">3</span></span>
+            <span class="stat-label">Incoterms</span>
+            <span class="stat-note">FOB Mundra, CIF &amp; CFR</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -678,6 +759,12 @@
     <span class="toast-message" id="toast-message"></span>
   </div>
 
+  <!-- Mobile sticky action bar -->
+  <div class="mobile-cta-bar" id="mobile-cta-bar">
+    <a href="#products" class="btn btn-ghost">Catalog</a>
+    <a href="#contact" class="btn btn-primary">Request Export Quote</a>
+  </div>
+
   <!-- Scroll to Top Button -->
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll back to top" hidden>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -686,5 +773,6 @@
   </button>
 
   <script src="js/main.js"></script>
+  <script src="js/enhancements.js"></script>
 </body>
 </html>
