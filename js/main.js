@@ -15,6 +15,16 @@
     'vegetables': 'Vegetables'
   };
 
+  const IMAGES_PER_PRODUCT = 5;
+
+  // Each product has its own folder: assets/products/<product-id>/1.jpg … 5.jpg
+  function gallery(productId) {
+    return Array.from(
+      { length: IMAGES_PER_PRODUCT },
+      (_, i) => `assets/products/${productId}/${i + 1}.jpg`
+    );
+  }
+
   const PRODUCTS = [
     // 1. Dehydrated Onion (Origin: Mahuva, Gujarat | HS 07122000)
     {
@@ -33,7 +43,7 @@
         'Granules (40–80 Mesh)'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft paper or PP bags with heat-sealed food-grade LDPE inner liner, or heavy-duty corrugated export cartons.',
-      image: 'https://images.unsplash.com/photo-1578922426864-d99c48111d19?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-white-onion')
     },
     {
       id: 'dehydrated-pink-onion',
@@ -51,7 +61,7 @@
         'Granules'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft paper or PP bags with heat-sealed food-grade LDPE inner liner, or corrugated cartons.',
-      image: 'https://images.unsplash.com/photo-1555919807-c3b672ff8933?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-pink-onion')
     },
     {
       id: 'dehydrated-red-onion',
@@ -68,7 +78,24 @@
         'Minced'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft paper or PP bags with heat-sealed food-grade LDPE inner liner, or corrugated cartons.',
-      image: 'https://images.unsplash.com/photo-1507633698035-8e4bd1573e09?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-red-onion')
+    },
+
+    {
+      id: 'dehydrated-onion-granules',
+      category: 'dehydrated-onion',
+      title: 'Dehydrated Onion Granules',
+      origin: 'Mahuva, Gujarat, India',
+      hsCode: 'HS 07122000',
+      highlight: 'Free-flowing, Sortex-cleaned onion granules with low moisture and natural pungency for seasonings, snacks and instant food lines.',
+      shortForms: ['Granules (40–80 Mesh)', 'Multiple Mesh Grades'],
+      allForms: [
+        'Granules (8–16 Mesh)',
+        'Granules (16–26 Mesh)',
+        'Granules (40–80 Mesh)'
+      ],
+      packaging: '20 kg / 25 kg multi-ply kraft paper or PP bags with heat-sealed food-grade LDPE inner liner, or corrugated cartons.',
+      images: gallery('dehydrated-onion-granules')
     },
 
     // 2. Dehydrated Garlic (Origin: Gujarat Dehydration Belt | HS 07129030 / 07129040)
@@ -85,7 +112,7 @@
         'Ultra-Fine Powder (100–120 Mesh)'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft bags or corrugated cartons with double heat-sealed food-grade LDPE liners.',
-      image: 'https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-garlic-powder')
     },
     {
       id: 'dehydrated-garlic-flakes-kibbled',
@@ -105,7 +132,24 @@
         'Granules (40–80 Mesh)'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft bags or heavy-duty corrugated cartons with moisture-lock LDPE liner.',
-      image: 'https://images.unsplash.com/photo-1587049332298-1c42e83937a7?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-garlic-flakes-kibbled')
+    },
+
+    {
+      id: 'dehydrated-garlic-granules',
+      category: 'dehydrated-garlic',
+      title: 'Dehydrated Garlic Granules',
+      origin: 'Gujarat Dehydration Belt, India',
+      hsCode: 'HS 07129030 / 07129040',
+      highlight: 'Uniform, free-flowing garlic granules with strong natural aroma. Sortex-cleaned and low moisture for blenders, sauces and snack seasonings.',
+      shortForms: ['Granules (8–16 Mesh)', 'Granules (16–26 Mesh)', 'Granules (40–80 Mesh)'],
+      allForms: [
+        'Granules (8–16 Mesh)',
+        'Granules (16–26 Mesh)',
+        'Granules (40–80 Mesh)'
+      ],
+      packaging: '20 kg / 25 kg multi-ply kraft bags or heavy-duty corrugated cartons with moisture-lock LDPE liner.',
+      images: gallery('dehydrated-garlic-granules')
     },
 
     // 3. Indian Spices (Whole & Ground) (Origin: Gujarat & Indian Spice Belts | HS 0904–0910)
@@ -127,7 +171,7 @@
         'Crushed Flakes'
       ],
       packaging: '25 kg / 50 kg laminated PP / kraft bags or compressed export cartons with private-label options.',
-      image: 'https://images.unsplash.com/photo-1547332226-395d746d139a?auto=format&fit=crop&w=900&q=80'
+      images: gallery('red-chilli')
     },
     {
       id: 'turmeric-haldi',
@@ -145,7 +189,7 @@
         'High-Curcumin Ground Powder'
       ],
       packaging: '25 kg / 50 kg laminated PP bags, multi-ply kraft sacks, or buyer-specified export bulk packs.',
-      image: 'https://images.unsplash.com/photo-1666818398897-381dd5eb9139?auto=format&fit=crop&w=900&q=80'
+      images: gallery('turmeric-haldi')
     },
     {
       id: 'cumin-seeds-jeera',
@@ -161,7 +205,7 @@
         'Roasted & Ground Powder'
       ],
       packaging: '25 kg / 50 kg PP / kraft paper bags with inner moisture liner and batch traceability.',
-      image: 'https://images.unsplash.com/photo-1611255944156-2c324e4c5a23?auto=format&fit=crop&w=900&q=80'
+      images: gallery('cumin-seeds-jeera')
     },
     {
       id: 'coriander-dhania',
@@ -179,42 +223,73 @@
         'Ground Powder'
       ],
       packaging: '25 kg / 50 kg laminated PP / kraft bags or food-grade export sacks.',
-      image: 'https://images.unsplash.com/photo-1574484152510-903878da786c?auto=format&fit=crop&w=900&q=80'
+      images: gallery('coriander-dhania')
     },
     {
-      id: 'fennel-fenugreek-seed-spices',
+      id: 'fennel-seeds-saunf',
       category: 'indian-spices',
-      title: 'Fennel, Fenugreek & Seed Spices',
+      title: 'Fennel Seeds (Saunf)',
       origin: 'Gujarat & Indian Spice Belts',
-      hsCode: 'HS 0909–0910 / 1207',
-      highlight: 'Sortex-cleaned Indian seed spices supplied in whole and ground grades for global spice packers & food brands.',
-      shortForms: ['Fennel (Saunf)', 'Fenugreek (Methi)', 'Mustard / Ajwain / Sesame'],
+      hsCode: 'HS 0909',
+      highlight: 'Sortex-cleaned green fennel seeds with sweet anise aroma, supplied whole and ground for global spice packers & food brands.',
+      shortForms: ['Whole Seeds', 'Ground Powder', 'Sortex-Cleaned'],
       allForms: [
-        'Fennel Seeds (Saunf) — Whole & Ground',
-        'Fenugreek Seeds (Methi) — Whole & Ground',
-        'Mustard Seeds — Whole & Ground',
-        'Ajwain (Carom Seeds)',
-        'Sesame Seeds — Natural & Hulled'
+        'Fennel Seeds (Saunf) — Whole',
+        'Fennel Seeds (Saunf) — Ground Powder'
       ],
       packaging: '25 kg / 50 kg multi-ply kraft or PP bags with food-grade inner liner.',
-      image: 'https://images.unsplash.com/photo-1742748912566-b2f1851e6021?auto=format&fit=crop&w=900&q=80'
+      images: gallery('fennel-seeds-saunf')
     },
     {
-      id: 'black-pepper-ginger-blends',
+      id: 'fenugreek-seeds-methi',
       category: 'indian-spices',
-      title: 'Black Pepper, Ginger & Custom Blends',
-      origin: 'Indian Spice Belts',
-      hsCode: 'HS 0904 / 0910',
-      highlight: 'Bold black pepper, pungent dry ginger powder, authentic Garam Masala, and buyer-custom commercial spice blends.',
-      shortForms: ['Black Pepper (Whole/Crushed)', 'Dry Ginger Powder', 'Garam Masala & Blends'],
+      title: 'Fenugreek Seeds (Methi)',
+      origin: 'Gujarat & Indian Spice Belts',
+      hsCode: 'HS 0910',
+      highlight: 'Sortex-cleaned Indian fenugreek seeds in whole and ground grades. Mustard, Ajwain (Carom) and Sesame seeds also available on request.',
+      shortForms: ['Whole Seeds', 'Ground Powder', 'Sortex-Cleaned'],
       allForms: [
-        'Black Pepper (Whole & Crushed)',
-        'Dry Ginger Powder',
-        'Garam Masala',
-        'Buyer-Custom Spice Blends (OEM Spec)'
+        'Fenugreek Seeds (Methi) — Whole',
+        'Fenugreek Seeds (Methi) — Ground Powder',
+        'On request: Mustard Seeds — Whole & Ground',
+        'On request: Ajwain (Carom Seeds)',
+        'On request: Sesame Seeds — Natural & Hulled'
+      ],
+      packaging: '25 kg / 50 kg multi-ply kraft or PP bags with food-grade inner liner.',
+      images: gallery('fenugreek-seeds-methi')
+    },
+    {
+      id: 'black-pepper',
+      category: 'indian-spices',
+      title: 'Whole & Ground Black Pepper',
+      origin: 'Indian Spice Belts',
+      hsCode: 'HS 0904',
+      highlight: 'Bold, pungent Indian black pepper supplied whole, crushed or finely ground with consistent piperine strength and aroma.',
+      shortForms: ['Whole Peppercorns', 'Crushed', 'Ground Powder'],
+      allForms: [
+        'Black Pepper — Whole',
+        'Black Pepper — Crushed',
+        'Black Pepper — Ground Powder'
       ],
       packaging: '20 kg / 25 kg / 50 kg moisture-barrier bags or cartons; private label bulk packing available.',
-      image: 'https://images.unsplash.com/photo-1725878606509-65c1ff545b74?auto=format&fit=crop&w=900&q=80'
+      images: gallery('black-pepper')
+    },
+    {
+      id: 'dry-ginger-sonth',
+      category: 'indian-spices',
+      title: 'Dry Ginger Whole & Powder (Sonth)',
+      origin: 'Indian Spice Belts',
+      hsCode: 'HS 0910',
+      highlight: 'Pungent dry ginger in whole and ground form. Authentic Garam Masala and buyer-custom commercial spice blends available on request.',
+      shortForms: ['Whole Dry Ginger', 'Ground Powder', 'Custom Blends'],
+      allForms: [
+        'Dry Ginger — Whole',
+        'Dry Ginger — Powder',
+        'On request: Garam Masala',
+        'On request: Buyer-Custom Spice Blends (OEM Spec)'
+      ],
+      packaging: '20 kg / 25 kg / 50 kg moisture-barrier bags or cartons; private label bulk packing available.',
+      images: gallery('dry-ginger-sonth')
     },
 
     // 4. Fresh Onion & Garlic (Farm-Direct Sourcing | HS 0703)
@@ -234,7 +309,7 @@
         'Sizes: 55mm+ Export Grade'
       ],
       packaging: '5 kg / 10 kg / 20 kg / 25 kg ventilated leno mesh bags ready for dry or reefer containers.',
-      image: 'https://images.unsplash.com/photo-1696765572714-dc85a2b5792b?auto=format&fit=crop&w=900&q=80'
+      images: gallery('fresh-indian-onions')
     },
     {
       id: 'fresh-indian-garlic',
@@ -250,7 +325,7 @@
         'Clean Trimmed Whole Bulbs'
       ],
       packaging: '5 kg / 10 kg / 20 kg mesh bags or ventilated export corrugated cartons.',
-      image: 'https://images.unsplash.com/photo-1587049332298-1c42e83937a7?auto=format&fit=crop&w=900&q=80'
+      images: gallery('fresh-indian-garlic')
     },
 
     // 5. Vegetables (Fresh & Dehydrated)
@@ -270,7 +345,7 @@
         'Potato & Seasonal Indian Produce'
       ],
       packaging: 'Ventilated export corrugated cartons and mesh sacks; air cargo and reefer container ready.',
-      image: 'https://images.unsplash.com/photo-1624668430039-0175a0fbf006?auto=format&fit=crop&w=900&q=80'
+      images: gallery('fresh-export-vegetables')
     },
     {
       id: 'dehydrated-vegetables',
@@ -289,7 +364,7 @@
         'Mixed Vegetable Flakes'
       ],
       packaging: '20 kg / 25 kg multi-ply kraft bags or corrugated cartons with heat-sealed food-grade LDPE inner liner.',
-      image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80'
+      images: gallery('dehydrated-vegetables')
     }
   ];
 
@@ -301,7 +376,8 @@
 
   const modal = document.getElementById('product-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
-  const modalImg = document.getElementById('modal-img');
+  const modalMedia = document.getElementById('modal-media');
+  let modalSlider = null;
   const modalCategory = document.getElementById('modal-category');
   const modalHs = document.getElementById('modal-hs');
   const modalOrigin = document.getElementById('modal-origin');
@@ -327,10 +403,215 @@
   const toastMessage = document.getElementById('toast-message');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   let activeCategory = 'all';
   let activeModalProduct = null;
   let lastFocusedElement = null;
   let toastTimer = null;
+
+  /* ========================================================================
+     Image Slider (5 images per product: swipe, drag, arrows, dots, keyboard)
+     ======================================================================== */
+  const ARROW_PREV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>';
+  const ARROW_NEXT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>';
+
+  /**
+   * Builds a scroll-snap image slider.
+   * @param {string[]} images
+   * @param {string} altBase  Alt text prefix, e.g. "Turmeric — Gujarat"
+   * @param {{ variant: 'card' | 'modal' }} options
+   *   card  → decorative controls (swipe/drag/hover arrows/dots); the card itself
+   *           is the keyboard target, so controls are removed from the tab order.
+   *   modal → fully keyboard & screen-reader accessible (arrows, dots, ←/→).
+   */
+  function createSlider(images, altBase, options) {
+    const isModal = options && options.variant === 'modal';
+    const total = images.length;
+    let current = 0;
+
+    const root = document.createElement('div');
+    root.className = `slider slider--${isModal ? 'modal' : 'card'}`;
+    if (isModal) {
+      root.setAttribute('role', 'group');
+      root.setAttribute('aria-roledescription', 'carousel');
+      root.setAttribute('aria-label', `${altBase} product photos`);
+    }
+
+    const track = document.createElement('div');
+    track.className = 'slider-track';
+    if (isModal) {
+      track.tabIndex = 0;
+      track.setAttribute('aria-live', 'polite');
+    }
+
+    images.forEach((src, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'slider-slide';
+      if (isModal) {
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        slide.setAttribute('aria-label', `${i + 1} of ${total}`);
+      }
+
+      const img = document.createElement('img');
+      img.className = 'slider-img';
+      img.src = src;
+      img.alt = `${altBase} — photo ${i + 1} of ${total}`;
+      img.decoding = 'async';
+      img.draggable = false;
+      // First slide loads normally in the modal; everything else is lazy.
+      img.loading = isModal && i === 0 ? 'eager' : 'lazy';
+      img.addEventListener('error', () => img.classList.add('is-fallback'));
+
+      slide.appendChild(img);
+      track.appendChild(slide);
+    });
+    root.appendChild(track);
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'slider-btn slider-btn--prev';
+    prevBtn.setAttribute('aria-label', 'Previous photo');
+    prevBtn.innerHTML = ARROW_PREV;
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'slider-btn slider-btn--next';
+    nextBtn.setAttribute('aria-label', 'Next photo');
+    nextBtn.innerHTML = ARROW_NEXT;
+
+    const dots = document.createElement('div');
+    dots.className = 'slider-dots';
+    const dotButtons = images.map((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot';
+      dot.setAttribute('aria-label', `Show photo ${i + 1} of ${total}`);
+      dot.addEventListener('click', (event) => {
+        event.stopPropagation();
+        goTo(i);
+      });
+      dots.appendChild(dot);
+      return dot;
+    });
+
+    root.append(prevBtn, nextBtn, dots);
+
+    let counter = null;
+    if (isModal) {
+      counter = document.createElement('span');
+      counter.className = 'slider-counter';
+      counter.setAttribute('aria-hidden', 'true');
+      root.appendChild(counter);
+    } else {
+      // Card controls are pointer-only; keyboard users open the spec popup instead.
+      [prevBtn, nextBtn, ...dotButtons].forEach((btn) => {
+        btn.tabIndex = -1;
+        btn.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    function paint(index) {
+      current = index;
+      dotButtons.forEach((dot, i) => {
+        const on = i === index;
+        dot.classList.toggle('is-active', on);
+        if (isModal) dot.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      if (counter) counter.textContent = `${index + 1} / ${total}`;
+    }
+
+    function goTo(index, instant) {
+      const target = (index + total) % total; // wrap around
+      track.scrollTo({
+        left: target * track.clientWidth,
+        behavior: instant || prefersReducedMotion ? 'auto' : 'smooth'
+      });
+      paint(target);
+    }
+
+    let scrollFrame = 0;
+    track.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const width = track.clientWidth || 1;
+        const index = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / width)));
+        if (index !== current) paint(index);
+      });
+    }, { passive: true });
+
+    prevBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      goTo(current - 1);
+    });
+    nextBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      goTo(current + 1);
+    });
+
+    // Don't let slider keys trigger the card's own Enter/Space handler.
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        if (!isModal) return;
+        event.preventDefault();
+        event.stopPropagation();
+        goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
+      } else if (event.target !== root && event.target !== track && (event.key === 'Enter' || event.key === ' ')) {
+        event.stopPropagation();
+      }
+    });
+
+    // Mouse click-and-drag (touch / trackpad already swipe natively via scroll-snap).
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const delta = event.clientX - startX;
+      if (!moved && Math.abs(delta) > 5) {
+        moved = true;
+        track.classList.add('is-dragging');
+      }
+      if (moved) track.scrollLeft = startScroll - delta;
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (moved) {
+        const width = track.clientWidth || 1;
+        goTo(Math.round(track.scrollLeft / width));
+      }
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // A drag that ends over the card must not count as a click (would open the modal).
+    root.addEventListener('click', (event) => {
+      if (moved) {
+        event.stopPropagation();
+        event.preventDefault();
+        moved = false;
+      }
+    }, true);
+
+    paint(0);
+
+    return { element: root, goTo, reset: () => goTo(0, true) };
+  }
 
   /* ========================================================================
      1. Populate Category Counts & Inquiry Product Dropdown
@@ -395,15 +676,7 @@
     const media = document.createElement('div');
     media.className = 'product-card-media';
 
-    const img = document.createElement('img');
-    img.className = 'product-card-img';
-    img.src = product.image;
-    img.alt = `${product.title} — ${product.origin}`;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('error', () => {
-      img.classList.add('is-fallback');
-    });
+    const slider = createSlider(product.images, `${product.title} — ${product.origin}`, { variant: 'card' });
 
     const overlay = document.createElement('div');
     overlay.className = 'product-card-overlay';
@@ -420,7 +693,7 @@
     hsBadge.textContent = product.hsCode;
 
     topBadges.append(catBadge, hsBadge);
-    media.append(img, overlay, topBadges);
+    media.append(slider.element, overlay, topBadges);
 
     const body = document.createElement('div');
     body.className = 'product-card-body';
@@ -516,10 +789,9 @@
     activeModalProduct = product;
     lastFocusedElement = document.activeElement;
 
-    modalImg.classList.remove('is-fallback');
-    modalImg.src = product.image;
-    modalImg.alt = `${product.title} — ${product.origin}`;
-    modalImg.onerror = () => modalImg.classList.add('is-fallback');
+    if (modalSlider) modalSlider.element.remove();
+    modalSlider = createSlider(product.images, `${product.title} — ${product.origin}`, { variant: 'modal' });
+    modalMedia.prepend(modalSlider.element);
 
     modalCategory.textContent = CATEGORY_LABELS[product.category];
     modalHs.textContent = product.hsCode;

@@ -22,6 +22,7 @@
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/enhancements.css" />
+  <link rel="stylesheet" href="css/slider.css" />
 </head>
 <body>
   <!-- Intro splash (first visit per session) -->
@@ -98,6 +99,7 @@
       <a href="#packaging" class="mobile-nav-link">Packaging</a>
       <a href="#exports" class="mobile-nav-link">Exports</a>
       <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="assets/ViMag-Export-Catalog.pdf" class="mobile-nav-link" download="ViMag-Export-Catalog.pdf">Download Catalog (PDF)</a>
     </nav>
     <div class="mobile-drawer-footer">
       <a href="#contact" class="btn btn-primary btn-block mobile-nav-cta">Request Export Quote</a>
@@ -166,7 +168,7 @@
             </span>
             <div>
               <strong class="trust-value">5 Product Verticals</strong>
-              <span class="trust-label">15 Export-Ready Lines</span>
+              <span class="trust-label">19 Export-Ready Lines</span>
             </div>
           </div>
 
@@ -262,6 +264,17 @@
           <p class="section-desc">
             Select a product vertical to review available mesh sizes, varieties, HS codes, and bulk packaging options. All commercial terms are quoted on request (FOB Mundra / CIF / CFR).
           </p>
+          <div class="catalog-download">
+            <a href="assets/ViMag-Export-Catalog.pdf" class="btn btn-primary btn-lg" download="ViMag-Export-Catalog.pdf" id="catalog-download-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Product Catalog (PDF)</span>
+            </a>
+            <span class="catalog-download-note">Full brochure &bull; all products, specs &amp; photos &bull; 24 pages</span>
+          </div>
         </div>
 
         <!-- Category Filter Pills -->
@@ -269,19 +282,19 @@
           <div class="filter-bar" role="tablist" aria-label="Product Categories" id="category-filters">
             <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-category="all">
               <span>All</span>
-              <span class="filter-count" data-count-for="all">15</span>
+              <span class="filter-count" data-count-for="all">19</span>
             </button>
             <button type="button" class="filter-pill" role="tab" aria-selected="false" data-category="dehydrated-onion">
               <span>Dehydrated Onion</span>
-              <span class="filter-count" data-count-for="dehydrated-onion">3</span>
+              <span class="filter-count" data-count-for="dehydrated-onion">4</span>
             </button>
             <button type="button" class="filter-pill" role="tab" aria-selected="false" data-category="dehydrated-garlic">
               <span>Dehydrated Garlic</span>
-              <span class="filter-count" data-count-for="dehydrated-garlic">2</span>
+              <span class="filter-count" data-count-for="dehydrated-garlic">3</span>
             </button>
             <button type="button" class="filter-pill" role="tab" aria-selected="false" data-category="indian-spices">
               <span>Indian Spices</span>
-              <span class="filter-count" data-count-for="indian-spices">6</span>
+              <span class="filter-count" data-count-for="indian-spices">8</span>
             </button>
             <button type="button" class="filter-pill" role="tab" aria-selected="false" data-category="fresh-onion-garlic">
               <span>Fresh Onion &amp; Garlic</span>
@@ -309,7 +322,7 @@
       <div class="container">
         <div class="stats-grid">
           <div class="stat-card reveal" data-delay="0">
-            <span class="stat-value"><span data-count="15">15</span></span>
+            <span class="stat-value"><span data-count="19">19</span></span>
             <span class="stat-label">Export-Ready Lines</span>
             <span class="stat-note">Onion, garlic, spices &amp; produce</span>
           </div>
@@ -684,6 +697,7 @@
         <a href="#packaging">Packaging</a>
         <a href="#exports">Exports</a>
         <a href="#contact">Contact</a>
+        <a href="assets/ViMag-Export-Catalog.pdf" download="ViMag-Export-Catalog.pdf">Catalog (PDF)</a>
       </nav>
     </div>
 
@@ -704,8 +718,7 @@
       </button>
 
       <div class="modal-grid">
-        <div class="modal-media">
-          <img id="modal-img" src="" alt="" />
+        <div class="modal-media" id="modal-media">
           <div class="modal-media-badges">
             <span class="badge badge-gold" id="modal-category"></span>
             <span class="badge badge-dark" id="modal-hs"></span>
