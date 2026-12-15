@@ -56,7 +56,8 @@ function shrink(src, dest, px, quality) {
 }
 
 for (const p of PRODUCTS) {
-  p.images.forEach((rel, i) => {
+  p.images.forEach((url, i) => {
+    const rel = url.split('?')[0]; // drop the cache-busting ?v=… suffix
     const big = i === 0;
     shrink(path.join(ROOT, rel), path.join(IMG, `${p.id}-${i + 1}.jpg`), big ? 900 : 480, big ? 62 : 56);
   });

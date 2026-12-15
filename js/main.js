@@ -15,13 +15,15 @@
     'vegetables': 'Vegetables'
   };
 
+  // Bump when product photos change so browsers don't show cached copies.
+  const ASSET_VERSION = '20261215-1';
   const IMAGES_PER_PRODUCT = 5;
 
   // Each product has its own folder: assets/products/<product-id>/1.jpg … 5.jpg
   function gallery(productId) {
     return Array.from(
       { length: IMAGES_PER_PRODUCT },
-      (_, i) => `assets/products/${productId}/${i + 1}.jpg`
+      (_, i) => `assets/products/${productId}/${i + 1}.jpg?v=${ASSET_VERSION}`
     );
   }
 
